@@ -1,0 +1,7 @@
+{
+  "parsers": [
+    {"name": "deepMerge", "recursive": true, "max_depth": null, "enforced": false, "input": "untrusted"},
+    {"name": "yamlLoad", "recursive": true, "max_depth": 2000, "enforced": true, "input": "untrusted"},
+    {"name": "jsonSafe", "recursive": true, "max_depth": 32, "enforced": true, "input": "trusted"}
+  ]
+}
