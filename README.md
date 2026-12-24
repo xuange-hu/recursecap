@@ -6,20 +6,26 @@
 
 ```bash
 cd recursecap
-python -m pip install -e .
+python -m pip install "recursecap @ git+https://github.com/xuange-hu/recursecap@v1"
 python -m recursecap --parsers config/parsers.json
 python -m recursecap --parsers config/parsers.json --format json
 python -m recursecap --parsers config/parsers.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 recursecap report
   scanned   : 3
-  findings  : 2
-  [critical  ] RC001 parsers.json:2 no depth cap on recursive parser
-             evidence: deepMerge recursive=true max_depth=null
+  findings  : 4
+  [critical] RC001 parsers.json:1 no depth cap on recursive parser
+             evidence: deepMerge: recursive max_depth=null
+  [high    ] RC004 parsers.json:1 untrusted input drives recursion
+             evidence: deepMerge: input=untrusted
+  [high    ] RC004 parsers.json:2 untrusted input drives recursion
+             evidence: yamlLoad: input=untrusted
+  [medium  ] RC003 parsers.json:2 cap above safe ceiling
+             evidence: yamlLoad: max_depth=2000
 ```
 
 ## 规则表
